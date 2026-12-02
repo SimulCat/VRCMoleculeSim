@@ -24,7 +24,7 @@ public class GratingControl : UdonSharpBehaviour
 
     [Header("Dimensions @ native 1:1 scale")]
     [Tooltip("Graphics Metres at Native Scaling 1/x"), SerializeField, UdonSynced, FieldChangeCallback(nameof(NativeGraphicsRatio))]
-    private int nativeGraphicsRatio = 10;
+    private int nativeGraphicsRatio = 1;
 
     private void updateScales()
     {
@@ -316,7 +316,6 @@ public class GratingControl : UdonSharpBehaviour
             {
                 columnCount = value;
                 gratingVersionValid = false;
-                RequestSerialization();
             }
             UpdateSlitPitch();
             setText(labelSlits, columnCount.ToString());
@@ -337,7 +336,6 @@ public class GratingControl : UdonSharpBehaviour
             {
                 rowCount = value;
                 gratingVersionValid = false;
-                RequestSerialization();
             }
             UpdateRowPitch();
             setText(labelRows, RowCount.ToString());
